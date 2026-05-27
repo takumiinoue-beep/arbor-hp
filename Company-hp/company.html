@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会社概要｜株式会社Arbor</title>
+  <meta name="description" content="株式会社Arborの会社概要・ミッション・アクセス。インサイドセールス支援を通じて、企業の成長を伴走支援します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* Mission / Value */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) { .mv-grid { grid-template-columns: 1fr; } }
+    .mv-card {
+      padding: 48px;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .mv-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .mv-card .label {
+      font-family: var(--font-en);
+      font-size: 13px;
+      letter-spacing: .22em;
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .mv-card h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    .mv-card p { line-height: 2; }
+    .mv-card.mission {
+      background: linear-gradient(135deg, #4EA82A 0%, #3E8E22 100%);
+      color: white;
+    }
+    .mv-card.mission h2 { color: white; }
+    .mv-card.mission .label { color: rgba(255,255,255,.85); }
+    .mv-card.mission p { line-height: 2.1; opacity: .96; }
+    .mv-card.mission p + p { margin-top: 18px; }
+    .mv-card .glyph {
+      position: absolute;
+      right: -20px; bottom: -30px;
+      width: 180px; height: 180px;
+      opacity: .12;
+    }
+
+    /* Value grid */
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 768px) { .value-grid { grid-template-columns: 1fr; } }
+    .value-card {
+      position: relative;
+      padding: 36px 32px 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+      overflow: hidden;
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--green-soft);
+    }
+    .value-card .num {
+      position: absolute;
+      top: 24px; right: 28px;
+      font-family: var(--font-en);
+      font-size: 40px;
+      font-weight: 700;
+      color: rgba(78,168,42,.10);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+    .value-card .ico {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: grid; place-items: center;
+      margin-bottom: 20px;
+    }
+    .value-card .ico svg { width: 22px; height: 22px; }
+    .value-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .value-card p { font-size: 14.5px; color: var(--muted); line-height: 1.9; }
+
+    /* Company table */
+    .info-table {
+      max-width: 880px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+      align-items: baseline;
+    }
+    @media (max-width: 640px) {
+      .info-row { grid-template-columns: 1fr; padding: 16px 0; gap: 4px; }
+    }
+    .info-row dt {
+      font-weight: 500;
+      color: var(--ink);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-row dt::before {
+      content: "";
+      width: 3px; height: 14px;
+      background: var(--green-main);
+      border-radius: 2px;
+    }
+    .info-row dd {
+      margin: 0;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .info-row dd .pending {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-light);
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--font-en);
+      letter-spacing: .04em;
+    }
+
+    /* Access */
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px) { .access-grid { grid-template-columns: 1fr; } }
+    .access-info {
+      padding: 36px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .access-info h3 { font-size: 20px; margin-bottom: 24px; }
+    .access-info .field { margin-bottom: 20px; }
+    .access-info .field-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-en);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .access-info .field-value { font-size: 15px; color: var(--ink); line-height: 1.7; }
+    .map-placeholder {
+      border-radius: var(--radius-lg);
+      background:
+        repeating-linear-gradient(45deg, #F2F5EE 0 12px, #EAEEE6 12px 24px);
+      border: 1px solid var(--border);
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: var(--muted);
+      font-family: var(--font-en);
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+    .map-placeholder::before {
+      content: "";
+      position: absolute;
+      width: 28px; height: 36px;
+      background: var(--green-main);
+      clip-path: path("M14 0C6.27 0 0 6.27 0 14c0 10 14 22 14 22s14-12 14-22C28 6.27 21.73 0 14 0z");
+      top: 40%;
+    }
+    .map-placeholder::after {
+      content: "";
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: white;
+      top: calc(40% + 9px);
+    }
+    .map-placeholder .lbl {
+      position: absolute;
+      bottom: 16px;
+      background: white;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+    }
+
+    /* Timeline */
+    .timeline-wrap { max-width: 720px; margin: 0 auto; position: relative; }
+    .timeline-wrap::before {
+      content: "";
+      position: absolute;
+      left: 80px; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    @media (max-width: 640px) { .timeline-wrap::before { left: 16px; } }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 32px;
+      padding: 16px 0 28px 0;
+      position: relative;
+    }
+    @media (max-width: 640px) { .tl-item { grid-template-columns: 0 1fr; gap: 40px; } }
+    .tl-date {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--green-dark);
+      text-align: right;
+      padding-top: 2px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: 75px;
+      top: 22px;
+      width: 12px; height: 12px;
+      background: var(--green-main);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--green-main);
+      border-radius: 50%;
+    }
+    @media (max-width: 640px) { .tl-item::before { left: 11px; } }
+    .tl-content h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    .tl-content p { font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header class="nav" data-screen-label="Nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/logo_arbor_v2.png" alt="Arbor"></a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link" href="index.html">トップ<span class="en-sub">Home</span></a></li>
+          <li><a class="nav-link" href="service.html">サービス<span class="en-sub">Service</span></a></li>
+          <li><a class="nav-link is-active" href="company.html">会社概要<span class="en-sub">Company</span></a></li>
+          <li><a class="nav-link" href="recruit.html">採用情報<span class="en-sub">Recruit</span></a></li>
+          <li><a class="nav-link" href="faq.html">FAQ<span class="en-sub">FAQ</span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--primary btn--sm btn-text" href="contact.html">お問い合わせ</a>
+        <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero" data-screen-label="01 Company Hero">
+    <svg class="hero-tree-deco tl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 95 V35 M50 35 C42 22 28 18 18 22 M50 35 C58 22 72 18 82 22 M50 60 C40 50 30 50 22 54 M50 60 C60 50 70 50 78 54" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="18" cy="22" rx="7" ry="4.5" transform="rotate(-30 18 22)" fill="white"/>
+      <ellipse cx="82" cy="22" rx="7" ry="4.5" transform="rotate(30 82 22)" fill="white"/>
+      <ellipse cx="22" cy="54" rx="5" ry="3.5" transform="rotate(-30 22 54)" fill="white"/>
+      <ellipse cx="78" cy="54" rx="5" ry="3.5" transform="rotate(30 78 54)" fill="white"/>
+    </svg>
+    <svg class="hero-tree-deco br" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 95 V35 M50 35 C42 22 28 18 18 22 M50 35 C58 22 72 18 82 22" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="18" cy="22" rx="7" ry="4.5" transform="rotate(-30 18 22)" fill="white"/>
+      <ellipse cx="82" cy="22" rx="7" ry="4.5" transform="rotate(30 82 22)" fill="white"/>
+    </svg>
+    <div class="container">
+      <span class="eyebrow reveal">COMPANY</span>
+      <h1 class="reveal">会社概要</h1>
+      <p class="lead reveal">私たちArborは、営業のプロフェッショナルが集う、<br>インサイドセールス支援のスペシャリスト集団です。</p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section data-screen-label="03 Mission">
+    <div class="container">
+      <div class="section-head">
+        <span class="tree-mark reveal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 30 V14 M16 14 C12 10 7 9 4 11 M16 14 C20 10 25 9 28 11" stroke="#4EA82A" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="4" cy="11" rx="4" ry="2.5" transform="rotate(-30 4 11)" fill="#E85DA0"/>
+            <ellipse cx="28" cy="11" rx="4" ry="2.5" transform="rotate(30 28 11)" fill="#2BA8D4"/>
+            <circle cx="16" cy="20" r="2" fill="#F5A623"/>
+          </svg>
+        </span>
+        <span class="eyebrow reveal">MISSION</span>
+        <h2 class="reveal">私たちのミッション</h2>
+      </div>
+
+      <div class="mv-grid" style="grid-template-columns: 1fr;">
+        <div class="mv-card mission reveal" style="padding: 56px;">
+          <div class="label">MISSION</div>
+          <h2>営業の可能性を、<br>正しく成果につなげる。</h2>
+          <p>私たちは、インサイドセールスを通じて、企業がまだ出会えていない顧客との接点を生み出し、事業成長のきっかけをつくります。</p>
+          <p>ただ数を追う営業ではなく、商材の価値を正しく届け、顧客との信頼を積み上げる営業支援を目指します。</p>
+          <svg class="glyph" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M30 80 L50 30 L70 80" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="64" cy="26" rx="9" ry="6" transform="rotate(-25 64 26)" fill="white" opacity=".7"/>
+            <ellipse cx="74" cy="32" rx="9" ry="6" transform="rotate(30 74 32)" fill="white" opacity=".7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value -->
+  <section class="bg-soft" data-screen-label="04 Value">
+    <div class="container">
+      <div class="section-head">
+        <span class="tree-mark reveal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="14.5" y="22" width="3" height="7" fill="#357A1C" rx="1"/>
+            <circle cx="16" cy="14" r="10" fill="#4EA82A"/>
+            <circle cx="10.5" cy="11.5" r="2.2" fill="#E85DA0"/>
+            <circle cx="21" cy="13" r="2.2" fill="#2BA8D4"/>
+            <circle cx="16" cy="18" r="2.2" fill="#F5A623"/>
+          </svg>
+        </span>
+        <span class="eyebrow reveal">VALUE</span>
+        <h2 class="reveal">私たちが大切にしていること</h2>
+        <p class="lead reveal">日々の営業活動の指針となる、4つの価値観です。</p>
+      </div>
+
+      <div class="value-grid">
+        <article class="value-card reveal">
+          <span class="num">01</span>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>誠実に、成果に向き合う</h3>
+          <p>数字を追いながらも、顧客・商材・市場に対して誠実な営業活動を行います。</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span class="num">02</span>
+          <div class="ico" style="background: rgba(43,168,212,.12); color: #1B83A8;"><svg viewBox="0 0 24 24" fill="none"><path d="M21 11a9 9 0 1 1-3.6-7.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21 4v5h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>改善を重ね、再現性を高める</h3>
+          <p>トーク、リスト、仮説、振り返りを重ね、成果の再現性を高めます。</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span class="num">03</span>
+          <div class="ico" style="background: rgba(232,93,160,.12); color: #C53C82;"><svg viewBox="0 0 24 24" fill="none"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/></svg></div>
+          <h3>期待値を揃え、信頼を積み上げる</h3>
+          <p>できること、できないことを明確にし、透明性のあるコミュニケーションを大切にします。</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span class="num">04</span>
+          <div class="ico" style="background: rgba(245,166,35,.14); color: #B97A0E;"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2.2"/></svg></div>
+          <h3>顧客の事業を、自分ごととして考える</h3>
+          <p>単なるアポイント獲得ではなく、事業成長につながる接点づくりを追求します。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Info Table -->
+  <section data-screen-label="05 Company Info">
+    <div class="container">
+      <div class="section-head">
+        <span class="tree-mark reveal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="14.5" y="24" width="3" height="5" fill="#357A1C" rx="1"/>
+            <path d="M16 4 L25 14 L21 14 L27 22 L5 22 L11 14 L7 14 Z" fill="#4EA82A"/>
+            <circle cx="11.5" cy="18" r="1.5" fill="#E85DA0"/>
+            <circle cx="20.5" cy="16" r="1.5" fill="#2BA8D4"/>
+            <circle cx="16" cy="9" r="1.6" fill="#F5A623"/>
+          </svg>
+        </span>
+        <span class="eyebrow reveal">CORPORATE PROFILE</span>
+        <h2 class="reveal">会社情報</h2>
+      </div>
+
+      <dl class="info-table reveal">
+        <div class="info-row"><dt>会社名</dt><dd>株式会社Arbor</dd></div>
+        <div class="info-row"><dt>英語表記</dt><dd>Arbor Inc.</dd></div>
+        <div class="info-row"><dt>代表者名</dt><dd>井上 拓海</dd></div>
+        <div class="info-row"><dt>設立</dt><dd>2026年6月8日</dd></div>
+        <div class="info-row"><dt>資本金</dt><dd>1,000,000円</dd></div>
+        <div class="info-row"><dt>事業内容</dt><dd>インサイドセールス支援・営業代行・営業支援</dd></div>
+        <div class="info-row"><dt>所在地</dt><dd><span class="pending">後日公開</span></dd></div>
+        <div class="info-row"><dt>従業員数</dt><dd>—</dd></div>
+        <div class="info-row"><dt>取引銀行</dt><dd>GMOあおぞらネット銀行</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Access -->
+  <section class="bg-soft" data-screen-label="06 Access">
+    <div class="container">
+      <div class="section-head">
+        <span class="tree-mark reveal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 30 V8" stroke="#4EA82A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16 22 L8 18 M16 16 L24 12 M16 11 L8 6 M16 26 L24 22" stroke="#4EA82A" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="8" cy="18" rx="3" ry="2" transform="rotate(-30 8 18)" fill="#E85DA0"/>
+            <ellipse cx="24" cy="12" rx="3" ry="2" transform="rotate(30 24 12)" fill="#2BA8D4"/>
+            <ellipse cx="8" cy="6" rx="3" ry="2" transform="rotate(-30 8 6)" fill="#F5A623"/>
+            <ellipse cx="24" cy="22" rx="3" ry="2" transform="rotate(30 24 22)" fill="#4EA82A"/>
+          </svg>
+        </span>
+        <span class="eyebrow reveal">ACCESS</span>
+        <h2 class="reveal">アクセス</h2>
+      </div>
+
+      <div class="access-grid reveal">
+        <div class="access-info">
+          <h3>本社</h3>
+          <div class="field">
+            <div class="field-label">Address</div>
+            <div class="field-value"><span class="pending" style="display:inline-block; padding:2px 10px; border-radius:999px; background: var(--green-light); color: var(--green-dark); font-size:12px; font-family: var(--font-en); letter-spacing:.04em;">後日公開</span></div>
+          </div>
+          <div class="field">
+            <div class="field-label">Hours</div>
+            <div class="field-value">平日 9:00 – 18:00<br>（土日祝休）</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Contact</div>
+            <div class="field-value"><a href="contact.html" style="color: var(--green-dark); border-bottom: 1px solid currentColor;">お問い合わせフォーム</a></div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <div class="lbl">Googleマップ埋め込み予定</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" data-screen-label="06 CTA">
+    <div class="container cta-inner">
+      <div>
+        <h2>営業の力で、貴社の挑戦を伴走支援します。</h2>
+        <p>採用・提携・サービスについてのご相談は、お気軽にお問い合わせください。</p>
+      </div>
+      <a class="btn btn--white btn--lg" href="contact.html">お問い合わせ<span class="arrow"></span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img src="assets/logo_arbor_white.png" alt="Arbor" class="footer-mark">
+          <p style="max-width:280px; line-height:1.8;">成果を伴走する、インサイドセールス支援のプロフェッショナル集団。</p>
+        </div>
+        <div><h4>Sitemap</h4><ul>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="recruit.html">採用情報</a></li>
+          <li><a href="faq.html">よくある質問</a></li>        </ul></div>
+        <div><h4>Service</h4><ul>
+          <li><a href="service.html">インサイドセールス支援</a></li>
+          <li><a href="service.html#flow">ご支援の流れ</a></li>
+        </ul></div>
+        <div><h4>Contact</h4><ul>
+          <li>平日 9:00–18:00</li>
+          <li>土日祝は翌営業日返信</li>
+          <li><a href="contact.html">お問い合わせフォーム →</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 Arbor Inc. All rights reserved.</div>
+        <div><a href="#">Privacy Policy</a> &nbsp;・&nbsp; <a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

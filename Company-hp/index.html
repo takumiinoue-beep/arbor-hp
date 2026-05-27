@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社Arbor｜成果を伴走する、インサイドセールス支援</title>
+  <meta name="description" content="株式会社Arborは、戦略設計から実行・改善までを伴走するインサイドセールス支援・営業代行のプロフェッショナル集団です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    /* =========================================
+       TOP page only
+    ========================================= */
+
+    /* ----- Hero ----- */
+    .hero {
+      position: relative;
+      padding: 80px 0 120px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 500px at 90% -10%, rgba(78,168,42,.10), transparent 60%),
+        radial-gradient(700px 400px at -10% 110%, rgba(43,168,212,.06), transparent 60%);
+      pointer-events: none;
+    }
+    /* subtle dotted texture in the background */
+    .hero .texture {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(78,168,42,.18) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(ellipse 60% 60% at 30% 50%, transparent 0%, black 70%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 60% at 30% 50%, transparent 0%, black 70%);
+      opacity: .55;
+      pointer-events: none;
+    }
+    /* decorative sprout glyph behind H1 */
+    .hero .sprout {
+      position: absolute;
+      width: 220px; height: 220px;
+      top: -36px;
+      left: -64px;
+      opacity: .14;
+      pointer-events: none;
+    }
+    @media (max-width: 920px) { .hero .sprout { width: 140px; height: 140px; top: -20px; left: -40px; } }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 64px;
+      align-items: center;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--green-dark);
+      background: var(--white);
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px -4px rgba(78,168,42,.18);
+    }
+    .hero-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-main); box-shadow: 0 0 0 4px rgba(78,168,42,.15); }
+    .hero h1 {
+      font-size: clamp(34px, 4.8vw, 58px);
+      line-height: 1.28;
+      letter-spacing: -.01em;
+      position: relative;
+    }
+    .hero h1 .accent { color: var(--green-dark); }
+    .hero h1 .mark {
+      display: inline-block;
+      position: relative;
+      color: var(--green-dark);
+      padding: 0 4px;
+      z-index: 0;
+    }
+    .hero h1 .mark::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 4px;
+      height: 14px;
+      background: linear-gradient(90deg, rgba(245,166,35,.30), rgba(78,168,42,.32));
+      border-radius: 4px;
+      z-index: -1;
+    }
+    /* tiny leaf accent next to the marked word */
+    .hero h1 .leaf {
+      display: inline-block;
+      vertical-align: super;
+      width: 18px;
+      height: 18px;
+      margin-left: 4px;
+      margin-right: -4px;
+      transform: rotate(-12deg);
+    }
+    .hero-lead {
+      margin-top: 28px;
+      color: var(--text);
+      font-size: 17px;
+      max-width: 540px;
+      line-height: 2;
+    }
+    .hero-lead .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-weight: 500;
+      margin: 0 2px;
+    }
+    .hero-ctas { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-meta {
+      margin-top: 44px;
+      display: flex; gap: 32px; flex-wrap: wrap;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px;
+    }
+    .hero-meta b { color: var(--ink); font-weight: 500; font-family: var(--font-en); }
+    .hero-meta .muted { color: var(--muted); margin-right: 6px; font-family: var(--font-en); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 600px;
+      width: 100%;
+      margin-left: auto;
+    }
+    .hero-visual .canvas {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, #4EA82A 0%, #66B83F 100%);
+      overflow: hidden;
+      box-shadow: 0 30px 60px -20px rgba(30,74,14,.35);
+    }
+    .hero-visual .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(420px 320px at 80% 20%, rgba(232,93,160,.40), transparent 55%),
+        radial-gradient(360px 280px at 20% 100%, rgba(43,168,212,.45), transparent 60%),
+        radial-gradient(300px 220px at 60% 110%, rgba(245,166,35,.32), transparent 55%);
+    }
+    .hero-visual .grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+
+    /* Floating round badges inside hero visual */
+    .hv-card {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      background: var(--white);
+      border-radius: 50%;
+      padding: 14px;
+      box-shadow: 0 14px 40px -8px rgba(20,31,18,.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      animation: floatY 6s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-8px); }
+    }
+    .hv-card .icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: white;
+      flex-shrink: 0;
+    }
+    .hv-card .icon svg { width: 20px; height: 20px; }
+    .hv-card .label {
+      font-size: 9.5px;
+      color: var(--muted);
+      font-family: var(--font-en);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .hv-card .value {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.2;
+      font-family: var(--font-ja);
+    }
+
+    .hv-card.one { top: 4%; left: -8%; animation-delay: 0s; }
+    .hv-card.one .icon { background: var(--green-main); }
+    .hv-card.two { top: 42%; right: -12%; animation-delay: 1s; }
+    .hv-card.two .icon { background: var(--pink); }
+    .hv-card.three { bottom: 2%; left: 4%; animation-delay: 2s; }
+    .hv-card.three .icon { background: var(--blue); }
+
+    @media (max-width: 920px) {
+      .hv-card { width: 100px; height: 100px; padding: 10px; }
+      .hv-card .icon { width: 32px; height: 32px; }
+      .hv-card .icon svg { width: 16px; height: 16px; }
+      .hv-card .label { font-size: 8.5px; }
+      .hv-card .value { font-size: 11px; }
+    }
+
+    /* center illustration — Arbor grove */
+    .hv-illus {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 78%; height: 78%;
+    }
+    .hv-illus svg { width: 100%; height: 100%; display: block; }
+    .hv-illus .ring1, .hv-illus .ring2 {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.35);
+      pointer-events: none;
+    }
+    .hv-illus .ring1 { width: 90%; height: 90%; }
+    .hv-illus .ring2 { width: 62%; height: 62%; }
+
+    @media (max-width: 920px) {
+      .hero { padding: 56px 0 80px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { max-width: 420px; margin: 0 auto; }
+    }
+
+    /* ----- Stats band ----- */
+    .stats {
+      background: linear-gradient(180deg, #4EA82A 0%, #3E8E22 100%);
+      color: var(--white);
+      padding: 64px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::before, .stats::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: .18;
+      filter: blur(2px);
+    }
+    .stats::before { width: 240px; height: 240px; background: var(--pink); top: -100px; right: 4%; }
+    .stats::after  { width: 200px; height: 200px; background: var(--blue); bottom: -120px; left: 8%; }
+    .stats-grid {
+      position: relative;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 32px; text-align: center;
+    }
+    .stat .num {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: clamp(40px, 5.5vw, 64px);
+      line-height: 1;
+      letter-spacing: -.02em;
+      display: inline-flex; align-items: baseline; gap: 4px;
+    }
+    .stat .unit { font-size: .42em; font-weight: 500; opacity: .9; }
+    .stat .label { margin-top: 12px; font-size: 14px; opacity: .9; }
+    .stat .sub { font-size: 11px; opacity: .65; margin-top: 4px; font-family: var(--font-en); letter-spacing: .08em; text-transform: uppercase; }
+    @media (max-width: 720px) { .stats-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ----- Services 3-up ----- */
+    .services-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #FCFDFB 0%, #F5F9F0 100%);
+    }
+    .services-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(78,168,42,.10) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, transparent 0%, black 90%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, transparent 0%, black 90%);
+      opacity: .6;
+      pointer-events: none;
+    }
+    /* corner decorations */
+    .services-section .deco-tl,
+    .services-section .deco-br {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      opacity: .14;
+      pointer-events: none;
+    }
+    .services-section .deco-tl { top: -40px; left: -60px; transform: rotate(-20deg); }
+    .services-section .deco-br { bottom: -60px; right: -60px; transform: rotate(170deg); }
+    .services-section .container { position: relative; z-index: 1; }
+
+    /* Decorative eyebrow ornament — horizontal lines flanking the label */
+    .section-head--ornate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .section-head--ornate .ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-head--ornate .ornament .line {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green-main));
+    }
+    .section-head--ornate .ornament .line.right {
+      background: linear-gradient(90deg, var(--green-main), transparent);
+    }
+    .section-head--ornate .ornament .glyph {
+      width: 22px;
+      height: 22px;
+      color: var(--green-main);
+    }
+    .section-head--ornate .eyebrow { margin-bottom: 0; }
+    .svc-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    @media (max-width: 920px) { .svc-grid { grid-template-columns: 1fr; } }
+    .svc-card {
+      display: flex; flex-direction: column; gap: 16px;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px 32px;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+    }
+    .svc-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 4px;
+      background: var(--green-main);
+      transform: scaleX(.4);
+      transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .svc-card.--blue::before   { background: var(--blue); }
+    .svc-card.--pink::before   { background: var(--pink); }
+    .svc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--green-soft);
+    }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-card .svc-num {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-family: var(--font-en);
+      font-size: 42px;
+      font-weight: 700;
+      color: rgba(78,168,42,.10);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+    .svc-card.--blue .svc-num { color: rgba(43,168,212,.14); }
+    .svc-card.--pink .svc-num { color: rgba(232,93,160,.14); }
+    .svc-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: grid; place-items: center;
+      position: relative;
+    }
+    .svc-icon::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 18px;
+      border: 1px dashed rgba(78,168,42,.3);
+      opacity: 0;
+      transition: opacity .25s var(--ease);
+    }
+    .svc-card:hover .svc-icon::after { opacity: 1; }
+    .svc-icon svg { width: 26px; height: 26px; }
+    .svc-card h3 { font-size: 19px; line-height: 1.5; }
+    .svc-card p { font-size: 14.5px; color: var(--muted); }
+    .svc-card .more {
+      margin-top: auto;
+      font-size: 13px;
+      color: var(--green-dark);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 500;
+    }
+    .svc-card .more::after {
+      content: "→"; transition: transform .2s var(--ease);
+      font-family: var(--font-en);
+    }
+    .svc-card:hover .more::after { transform: translateX(4px); }
+
+    /* ----- Why us 2x2 ----- */
+    .why-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--gray-light);
+    }
+    .why-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(78,168,42,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78,168,42,.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 80%);
+      pointer-events: none;
+    }
+    .why-section .deco-shape {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(40px);
+      opacity: .25;
+    }
+    .why-section .deco-shape.s1 { background: var(--green-main); top: -160px; right: -120px; }
+    .why-section .deco-shape.s2 { background: var(--blue); bottom: -200px; left: -140px; opacity: .18; }
+    .why-section .container { position: relative; z-index: 1; }
+
+    .reasons {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    @media (max-width: 768px) { .reasons { grid-template-columns: 1fr; } }
+    .reason {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 36px 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+    }
+    .reason:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--green-soft);
+    }
+    .reason::before {
+      content: attr(data-num);
+      position: absolute;
+      right: -10px;
+      bottom: -32px;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 140px;
+      line-height: 1;
+      color: rgba(78,168,42,.06);
+      letter-spacing: -.04em;
+      pointer-events: none;
+    }
+    .reason .num {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 36px;
+      color: var(--green-main);
+      line-height: 1;
+      padding-top: 4px;
+      position: relative;
+    }
+    .reason .num::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--green-main);
+      margin-top: 14px;
+      border-radius: 2px;
+    }
+    .reason h3 { font-size: 19px; margin-bottom: 10px; position: relative; }
+    .reason p  { font-size: 14.5px; color: var(--muted); position: relative; }
+  </style>
+</head>
+<body>
+
+  <!-- =================== NAV =================== -->
+  <header class="nav" data-screen-label="Nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="株式会社Arbor">
+        <img src="assets/logo_arbor_v2.png" alt="Arbor">
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link is-active" href="index.html">トップ<span class="en-sub">Home</span></a></li>
+          <li><a class="nav-link" href="service.html">サービス<span class="en-sub">Service</span></a></li>
+          <li><a class="nav-link" href="company.html">会社概要<span class="en-sub">Company</span></a></li>
+          <li><a class="nav-link" href="recruit.html">採用情報<span class="en-sub">Recruit</span></a></li>
+          <li><a class="nav-link" href="faq.html">FAQ<span class="en-sub">FAQ</span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--primary btn--sm btn-text" href="contact.html">お問い合わせ</a>
+        <button class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== HERO =================== -->
+  <section class="hero" data-screen-label="01 Hero">
+    <!-- decorative background -->
+    <div class="texture" aria-hidden="true"></div>
+    <svg class="sprout" aria-hidden="true" viewBox="0 0 100 100" fill="none">
+      <path d="M50 90 V40 M50 40 C40 30 30 28 22 30 M50 40 C60 30 70 28 78 30" stroke="#4EA82A" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="22" cy="30" rx="10" ry="6" transform="rotate(-30 22 30)" fill="#E85DA0"/>
+      <ellipse cx="78" cy="30" rx="10" ry="6" transform="rotate(30 78 30)" fill="#2BA8D4"/>
+      <circle cx="50" cy="58" r="5" fill="#F5A623"/>
+    </svg>
+
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="hero-eyebrow reveal"><span class="dot"></span><span class="en">INSIDE SALES &amp; SALES ENABLEMENT</span></span>
+        <h1 class="reveal">
+          営業の<span class="mark">成果<svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-7 5-12 10-13-1 7-5 12-10 13z" fill="#E85DA0"/><path d="M12 21c-5-1-9-6-10-13 5 1 10 6 10 13z" fill="#2BA8D4"/></svg></span>に、<br>
+          プロフェッショナルが<span class="accent">伴走</span>する。
+        </h1>
+        <p class="hero-lead reveal">
+          <span class="pill">戦略設計</span>から<span class="pill">実行</span>・<span class="pill">改善</span>まで。<br>
+          私たちは、貴社の営業組織の成果最大化を伴走支援する<br>
+          インサイドセールスのプロフェッショナル集団です。
+        </p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn--orange btn--lg" href="contact.html">無料相談する<span class="arrow"></span></a>
+          <a class="btn btn--ghost btn--lg" href="service.html">サービスを見る</a>
+        </div>
+        <div class="hero-meta reveal">
+          <div><span class="muted">設立</span><b>2025.06</b></div>
+          <div><span class="muted">本社</span><b>Tokyo, Japan</b></div>
+          <div><span class="muted">事業</span><b>Inside Sales Enablement</b></div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="canvas">
+          <div class="grid-lines"></div>
+          <div class="hv-illus">
+            <div class="ring1"></div>
+            <div class="ring2"></div>
+            <!-- Arbor grove illustration: 3 sprouts of varying heights -->
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFF7E0" stop-opacity="0.55"/>
+                  <stop offset="1" stop-color="#FFF7E0" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- soft sun behind -->
+              <circle cx="260" cy="130" r="80" fill="url(#sun)"/>
+
+              <!-- ground horizon line (subtle) -->
+              <path d="M30 300 Q200 290 370 300" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+
+              <!-- small sprout (left) -->
+              <g>
+                <path d="M115 300 Q115 250 125 220" stroke="white" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <path d="M125 220 Q108 210 95 213" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="93" cy="210" rx="14" ry="9" transform="rotate(-30 93 210)" fill="#2BA8D4"/>
+                <ellipse cx="138" cy="206" rx="12" ry="8" transform="rotate(28 138 206)" fill="#E85DA0"/>
+                <path d="M125 220 Q140 212 148 210" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- main sprout (center, big) -->
+              <g>
+                <path d="M200 305 Q200 220 195 140" stroke="white" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <!-- left branch -->
+                <path d="M198 200 Q175 188 158 188" stroke="white" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <ellipse cx="155" cy="185" rx="18" ry="11" transform="rotate(-25 155 185)" fill="#E85DA0"/>
+                <!-- right branch -->
+                <path d="M196 170 Q220 158 240 156" stroke="white" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <ellipse cx="244" cy="152" rx="19" ry="12" transform="rotate(30 244 152)" fill="#2BA8D4"/>
+                <!-- top leaf -->
+                <ellipse cx="195" cy="132" rx="15" ry="22" fill="#F5A623"/>
+                <!-- fruit -->
+                <circle cx="185" cy="240" r="7" fill="#F5A623"/>
+              </g>
+
+              <!-- medium sprout (right) -->
+              <g>
+                <path d="M290 305 Q295 240 305 195" stroke="white" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <path d="M302 220 Q320 210 333 208" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="338" cy="204" rx="15" ry="10" transform="rotate(30 338 204)" fill="#F5A623"/>
+                <ellipse cx="285" cy="190" rx="13" ry="9" transform="rotate(-30 285 190)" fill="#E85DA0"/>
+                <path d="M303 200 Q290 192 281 192" stroke="white" stroke-width="5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- tiny seedlings -->
+              <g opacity=".75">
+                <path d="M60 305 Q60 285 65 275" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <circle cx="65" cy="272" r="5" fill="#2BA8D4"/>
+                <path d="M355 305 Q355 290 360 282" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <circle cx="360" cy="279" r="5" fill="#E85DA0"/>
+              </g>
+
+              <!-- small floating dots -->
+              <circle cx="80" cy="100" r="4" fill="rgba(255,255,255,.45)"/>
+              <circle cx="320" cy="80" r="3" fill="rgba(255,255,255,.55)"/>
+              <circle cx="55" cy="170" r="3" fill="rgba(255,255,255,.4)"/>
+              <circle cx="340" cy="260" r="3.5" fill="rgba(255,255,255,.4)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hv-card one">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="2.2"/><circle cx="12" cy="12" r="5" stroke="white" stroke-width="2.2"/><circle cx="12" cy="12" r="1.6" fill="white"/></svg>
+          </div>
+          <div>
+            <div class="label">STRATEGY</div>
+            <div class="value">戦略設計</div>
+          </div>
+        </div>
+
+        <div class="hv-card two">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="label">EXECUTION</div>
+            <div class="value">実行支援</div>
+          </div>
+        </div>
+
+        <div class="hv-card three">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 11a9 9 0 1 1-3.6-7.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/><path d="M21 4v5h-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="label">IMPROVE</div>
+            <div class="value">改善・伴走</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SERVICES OVERVIEW =================== -->
+  <section class="services-section" data-screen-label="04 Services">
+    <!-- corner sprout decorations -->
+    <svg class="deco-tl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 90 V40 M50 40 C40 30 30 28 22 30 M50 40 C60 30 70 28 78 30" stroke="#4EA82A" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="22" cy="30" rx="10" ry="6" transform="rotate(-30 22 30)" fill="#E85DA0"/>
+      <ellipse cx="78" cy="30" rx="10" ry="6" transform="rotate(30 78 30)" fill="#2BA8D4"/>
+      <circle cx="50" cy="58" r="5" fill="#F5A623"/>
+    </svg>
+    <svg class="deco-br" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <rect x="46" y="68" width="8" height="22" fill="#357A1C" rx="2"/>
+      <circle cx="50" cy="40" r="28" fill="#4EA82A"/>
+      <circle cx="36" cy="32" r="6" fill="#E85DA0"/>
+      <circle cx="64" cy="38" r="6" fill="#2BA8D4"/>
+      <circle cx="50" cy="50" r="6" fill="#F5A623"/>
+    </svg>
+    <div class="container">
+      <div class="section-head section-head--ornate">
+        <div class="ornament reveal" aria-hidden="true">
+          <span class="line"></span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none"><path d="M12 22V8 M12 8 C9 4 5 4 3 5 M12 8 C15 4 19 4 21 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="line right"></span>
+        </div>
+        <span class="eyebrow reveal">SERVICE</span>
+        <h2 class="reveal">成果に直結する、3つのアプローチ</h2>
+        <p class="lead reveal">戦略・実行・改善の全フェーズで、貴社の営業を伴走支援します。</p>
+      </div>
+
+      <div class="svc-grid">
+        <a class="svc-card reveal" href="service.html#strength-1">
+          <span class="svc-num">01</span>
+          <div class="svc-icon" style="background: rgba(78,168,42,.12); color: var(--green-dark);">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+          </div>
+          <h3>戦略的インサイドセールス構築</h3>
+          <p>市場・顧客理解に基づき、勝てるターゲット設計とトークスクリプトを構築。成果につながる土台をつくります。</p>
+          <span class="more">詳しく見る</span>
+        </a>
+
+        <a class="svc-card --blue reveal" href="service.html#strength-2">
+          <span class="svc-num">02</span>
+          <div class="svc-icon" style="background: rgba(43,168,212,.12); color: #1B83A8;">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>営業プロセス可視化・データ分析</h3>
+          <p>各プロセスを可視化し、データを分析。課題を特定し、受注率向上につながる打ち手を導きます。</p>
+          <span class="more">詳しく見る</span>
+        </a>
+
+        <a class="svc-card --pink reveal" href="service.html#strength-3">
+          <span class="svc-num">03</span>
+          <div class="svc-icon" style="background: rgba(232,93,160,.12); color: #C53C82;">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>伴走型営業プロフェッショナル支援</h3>
+          <p>戦略設計から実行、改善までを伴走。貴社の営業組織の成果最大化を、営業のプロが支援します。</p>
+          <span class="more">詳しく見る</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== WHY US =================== -->
+  <section class="why-section" data-screen-label="05 Why us">
+    <div class="deco-shape s1" aria-hidden="true"></div>
+    <div class="deco-shape s2" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head section-head--ornate">
+        <div class="ornament reveal" aria-hidden="true">
+          <span class="line"></span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none"><path d="M12 22V8 M12 8 C9 4 5 4 3 5 M12 8 C15 4 19 4 21 5 M12 14 C10 11 7 11 5 12 M12 14 C14 11 17 11 19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="line right"></span>
+        </div>
+        <span class="eyebrow reveal">WHY ARBOR</span>
+        <h2 class="reveal">選ばれる、4つの理由</h2>
+        <p class="lead reveal">大手から成長企業まで、Arborが選ばれる理由をご紹介します。</p>
+      </div>
+
+      <div class="reasons">
+        <div class="reason reveal" data-num="01">
+          <div class="num">01</div>
+          <div>
+            <h3>営業のプロが直接伴走</h3>
+            <p>大手SaaS・ベンチャーで実績を積んだ営業のプロフェッショナルが、戦略設計から実行までを担当。机上の空論ではなく、現場目線で成果に向き合います。</p>
+          </div>
+        </div>
+        <div class="reason reveal" data-num="02">
+          <div class="num">02</div>
+          <div>
+            <h3>データドリブンな改善サイクル</h3>
+            <p>毎週のレビューで指標と打ち手をアップデート。アポ数・商談化率・受注率まで、すべてのプロセスを数字で語る文化を導入します。</p>
+          </div>
+        </div>
+        <div class="reason reveal" data-num="03">
+          <div class="num">03</div>
+          <div>
+            <h3>立ち上げから内製化までを支援</h3>
+            <p>支援終了後も成果が続く組織へ。トークスクリプト・SOP・育成プログラムを納品し、貴社内製化まで一気通貫でサポートします。</p>
+          </div>
+        </div>
+        <div class="reason reveal" data-num="04">
+          <div class="num">04</div>
+          <div>
+            <h3>柔軟な契約形態と最短2週間で稼働</h3>
+            <p>業務委託・スポット支援にも対応。商談数を一時的に拡大したい、特定キャンペーンだけ強化したい等、目的に合わせて柔軟に設計します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== CTA =================== -->
+  <section class="cta" data-screen-label="06 CTA">
+    <div class="container cta-inner">
+      <div>
+        <h2>営業の課題、まずは無料相談からはじめませんか？</h2>
+        <p>ターゲット設計の見直し、商談数の改善、組織の内製化など、貴社の状況にあわせて最適な支援をご提案します。</p>
+      </div>
+      <a class="btn btn--white btn--lg" href="contact.html">お問い合わせ<span class="arrow"></span></a>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="footer" data-screen-label="07 Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img src="assets/logo_arbor_white.png" alt="Arbor" class="footer-mark">
+          <p style="max-width:280px; line-height:1.8;">成果を伴走する、インサイドセールス支援のプロフェッショナル集団。</p>
+        </div>
+        <div>
+          <h4>Sitemap</h4>
+          <ul>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="service.html">サービス</a></li>
+            <li><a href="company.html">会社概要</a></li>
+            <li><a href="recruit.html">採用情報</a></li>
+            <li><a href="faq.html">よくある質問</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Service</h4>
+          <ul>
+            <li><a href="service.html">インサイドセールス支援</a></li>
+            <li><a href="service.html#flow">ご支援の流れ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>平日 9:00–18:00</li>
+            <li>土日祝は翌営業日返信</li>
+            <li><a href="contact.html">お問い合わせフォーム →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 Arbor Inc. All rights reserved.</div>
+        <div><a href="#">Privacy Policy</a> &nbsp;・&nbsp; <a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ｜株式会社Arbor</title>
+  <meta name="description" content="株式会社Arborへのお問い合わせフォーム。サービス・採用・その他のご相談を承ります。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .contact-hero { text-align: center; padding: 120px 0 80px; }
+    .contact-hero .container { max-width: 720px; }
+    .contact-hero p.lead { margin-inline: auto; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .form-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+    }
+    @media (max-width: 600px) { .form-card { padding: 28px; } }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .info-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 100px;
+    }
+    .info-block {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--green-light);
+      border: 1px solid rgba(78,168,42,.15);
+    }
+    .info-block.dark {
+      background: var(--green-darkest);
+      color: white;
+      border: 0;
+    }
+    .info-block h3 {
+      font-size: 14px;
+      font-family: var(--font-en);
+      letter-spacing: .18em;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+    .info-block.dark h3 { color: rgba(255,255,255,.7); }
+    .info-block p { font-size: 14px; line-height: 1.9; }
+    .info-block.dark p { color: rgba(255,255,255,.85); }
+    .info-block .big {
+      font-family: var(--font-en);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .info-block.dark .big { color: white; }
+
+    .info-list { list-style: none; padding: 0; margin: 0; }
+    .info-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    .info-list li::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green-main);
+      margin-top: 8px;
+    }
+    .submit-row {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .submit-row .btn { min-width: 260px; }
+    .submit-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Success state */
+    .success {
+      display: none;
+      padding: 48px;
+      text-align: center;
+    }
+    .form-card.is-submitted .submit-form { display: none; }
+    .form-card.is-submitted .success { display: block; }
+    .success .check {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--green-main);
+      color: white;
+      display: grid; place-items: center;
+      margin: 0 auto 24px;
+    }
+    .success h2 { font-size: 24px; margin-bottom: 12px; }
+    .success p { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header class="nav" data-screen-label="Nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/logo_arbor_v2.png" alt="Arbor"></a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link" href="index.html">トップ<span class="en-sub">Home</span></a></li>
+          <li><a class="nav-link" href="service.html">サービス<span class="en-sub">Service</span></a></li>
+          <li><a class="nav-link" href="company.html">会社概要<span class="en-sub">Company</span></a></li>
+          <li><a class="nav-link" href="recruit.html">採用情報<span class="en-sub">Recruit</span></a></li>
+          <li><a class="nav-link" href="faq.html">FAQ<span class="en-sub">FAQ</span></a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--primary btn--sm btn-text" href="contact.html">お問い合わせ</a>
+        <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero contact-hero" data-screen-label="01 Contact Hero">
+    <svg class="hero-tree-deco tl" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 95 V35 M50 35 C42 22 28 18 18 22 M50 35 C58 22 72 18 82 22 M50 60 C40 50 30 50 22 54 M50 60 C60 50 70 50 78 54" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="18" cy="22" rx="7" ry="4.5" transform="rotate(-30 18 22)" fill="white"/>
+      <ellipse cx="82" cy="22" rx="7" ry="4.5" transform="rotate(30 82 22)" fill="white"/>
+      <ellipse cx="22" cy="54" rx="5" ry="3.5" transform="rotate(-30 22 54)" fill="white"/>
+      <ellipse cx="78" cy="54" rx="5" ry="3.5" transform="rotate(30 78 54)" fill="white"/>
+    </svg>
+    <svg class="hero-tree-deco br" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M50 95 V35 M50 35 C42 22 28 18 18 22 M50 35 C58 22 72 18 82 22" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="18" cy="22" rx="7" ry="4.5" transform="rotate(-30 18 22)" fill="white"/>
+      <ellipse cx="82" cy="22" rx="7" ry="4.5" transform="rotate(30 82 22)" fill="white"/>
+    </svg>
+    <div class="container">
+      <span class="eyebrow reveal">CONTACT</span>
+      <h1 class="reveal">お問い合わせ</h1>
+      <p class="lead reveal">サービス・採用・その他のご相談まで、どうぞお気軽にご連絡ください。<br>2営業日以内にご返信いたします。</p>
+    </div>
+  </section>
+
+  <!-- FORM + INFO -->
+  <section data-screen-label="03 Form">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Form -->
+        <div class="form-card reveal" id="form-card">
+          <form class="submit-form" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="f-type">お問い合わせ種別 <span class="req">必須</span></label>
+              <select class="select" id="f-type" required>
+                <option value="">選択してください</option>
+                <option>サービスについて</option>
+                <option>採用について</option>
+                <option>取材・パートナーシップ</option>
+                <option>その他</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="f-company">会社名 <span class="req">必須</span></label>
+                <input class="input" type="text" id="f-company" required placeholder="株式会社サンプル">
+              </div>
+              <div class="form-field">
+                <label for="f-name">お名前 <span class="req">必須</span></label>
+                <input class="input" type="text" id="f-name" required placeholder="山田 太郎">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="f-email">メールアドレス <span class="req">必須</span></label>
+                <input class="input" type="email" id="f-email" required placeholder="example@arbor.co.jp">
+              </div>
+              <div class="form-field">
+                <label for="f-tel">電話番号 <span class="opt">任意</span></label>
+                <input class="input" type="tel" id="f-tel" placeholder="03-0000-0000">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="f-msg">お問い合わせ内容 <span class="req">必須</span></label>
+              <textarea class="textarea" id="f-msg" required placeholder="ご相談内容、ご質問など、お気軽にご記入ください。"></textarea>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 0;">
+              <label class="checkbox">
+                <input type="checkbox" id="f-privacy" required>
+                <span><a href="#" style="color: var(--green-dark); border-bottom: 1px solid currentColor;">プライバシーポリシー</a>に同意します。 <span class="req" style="margin-left:6px;">必須</span></span>
+              </label>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn--primary btn--lg">送信する<span class="arrow"></span></button>
+              <div class="submit-note">送信後、自動返信メールが届きます。<br>2営業日以内に担当よりご連絡いたします。</div>
+            </div>
+          </form>
+
+          <div class="success">
+            <div class="check">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none"><path d="M5 12l4 4 10-10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>送信が完了しました</h2>
+            <p>お問い合わせいただき、ありがとうございます。<br>2営業日以内に担当よりご連絡いたします。</p>
+          </div>
+        </div>
+
+        <!-- Info aside -->
+        <aside class="info-aside">
+          <div class="info-block reveal">
+            <h3>Response Time</h3>
+            <p>お問い合わせいただいた内容に対し、原則 <strong>2営業日以内</strong> にご返信いたします。</p>
+            <div class="big">2営業日以内</div>
+          </div>
+
+          <div class="info-block reveal">
+            <h3>Office Hours</h3>
+            <ul class="info-list">
+              <li>平日 9:00 – 18:00</li>
+              <li>土日祝日のお問い合わせは翌営業日に順次対応</li>
+              <li>お急ぎの場合はその旨ご記入ください</li>
+            </ul>
+          </div>
+
+          <div class="info-block dark reveal">
+            <h3>For Recruiters</h3>
+            <p>採用・カジュアル面談に関するお問い合わせは、種別から「採用について」をお選びください。</p>
+            <a href="recruit.html" style="color:white; border-bottom: 1px solid rgba(255,255,255,.4); display:inline-block; margin-top:12px; font-size:14px;">採用情報ページへ →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" style="margin-top: 64px;">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <img src="assets/logo_arbor_white.png" alt="Arbor" class="footer-mark">
+          <p style="max-width:280px; line-height:1.8;">成果を伴走する、インサイドセールス支援のプロフェッショナル集団。</p>
+        </div>
+        <div><h4>Sitemap</h4><ul>
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="service.html">サービス</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="recruit.html">採用情報</a></li>
+          <li><a href="faq.html">よくある質問</a></li>        </ul></div>
+        <div><h4>Service</h4><ul>
+          <li><a href="service.html">インサイドセールス支援</a></li>
+          <li><a href="service.html#flow">ご支援の流れ</a></li>
+        </ul></div>
+        <div><h4>Contact</h4><ul>
+          <li>平日 9:00–18:00</li>
+          <li>土日祝は翌営業日返信</li>
+          <li><a href="contact.html">お問い合わせフォーム →</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 Arbor Inc. All rights reserved.</div>
+        <div><a href="#">Privacy Policy</a> &nbsp;・&nbsp; <a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+  <script>
+    // Demo form submit
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        // Highlight invalid fields manually
+        this.querySelectorAll(':invalid').forEach(el => {
+          el.style.borderColor = '#E85DA0';
+          el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+        });
+        return;
+      }
+      document.getElementById('form-card').classList.add('is-submitted');
+      window.scrollTo({ top: document.getElementById('form-card').offsetTop - 100, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
